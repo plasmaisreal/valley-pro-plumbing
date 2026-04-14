@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+<!-- SEO Meta Tags -->
+<title>Valley Pro Plumbing &amp; HVAC | Palmdale, CA | 24/7 Emergency Service</title>
+<meta name="description" content="Valley Pro Plumbing &amp; HVAC — Palmdale" />
+<meta property="og:title" content="Valley Pro Plumbing &amp; HVAC | Palmdale, CA | 24/7 Emergency Service" />
+<meta property="og:description" content="Valley Pro Plumbing &amp; HVAC — Palmdale" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Valley Pro Plumbing &amp; HVAC | Palmdale, CA | 24/7 Emergency Service" />
+<meta name="twitter:description" content="Valley Pro Plumbing &amp; HVAC — Palmdale" />
+<!-- End SEO Meta Tags -->
+
+<script data-field-replace>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var fields={};
+  var paramMap={
+    'first_name':'firstName','last_name':'lastName','full_name':'fullName',
+    'email':'email','phone':'phone','company':'company',
+    'city':'city','state':'state','country':'country'
+  };
+  var skipTags={'SCRIPT':1,'STYLE':1,'NOSCRIPT':1,'TEXTAREA':1,'CODE':1,'PRE':1};
+  var hasUrlFields=false;
+  for(var p in paramMap){
+    var v=params.get(p);
+    if(v){fields[paramMap[p]]=v;hasUrlFields=true;}
+  }
+  var contactId=params.get('contact_id');
+  function esc(s){
+    if(!s)return s;
+    var d=document.createElement('div');
+    d.appendChild(document.createTextNode(s));
+    return d.innerHTML;
+  }
+  function doReplace(data){
+    var r={};
+    r['{{full_name}}']=esc(((data.firstName||'')+' '+(data.lastName||'')).trim()||((data.fullName||data.name)||''));
+    r['{{first_name}}']=esc(data.firstName||(data.name?data.name.split(' ')[0]:'')||'');
+    r['{{last_name}}']=esc(data.lastName||(data.name&&data.name.indexOf(' ')>-1?data.name.substring(data.name.indexOf(' ')+1):'')||'');
+    r['{{email}}']=esc(data.email||'');
+    r['{{phone}}']=esc(data.phone||'');
+    r['{{company}}']=esc(data.company||'');
+    r['{{city}}']=esc(data.city||'');
+    r['{{state}}']=esc(data.state||'');
+    r['{{country}}']=esc(data.country||'');
+    r['{{date}}']=new Date().toLocaleDateString();
+    r['{{time}}']=new Date().toLocaleTimeString();
+    r['{{location}}']=[data.city,data.state,data.country].filter(Boolean).join(', ');
+    r['{{tracking_id}}']=esc(data.trackingId||'');
+    r['{{lastClickedProduct}}']=esc(data.lastClickedProduct||'');
+    r['{{lastProductClickDate}}']=esc(data.lastProductClickDate||'');
+    r['{{lastClickedProductPrice}}']=esc(data.lastClickedProductPrice||'');
+    r['{{lastClickedProductURL}}']=esc(data.lastClickedProductURL||'');
+    r['{{productsClickedCount}}']=esc(data.productsClickedCount||'0');
+    r['{{ip_address}}']=esc(data.ipAddress||'');
+    r['{{ip}}']=esc(data.ipAddress||'');
+    if(data.customFields){
+      for(var k in data.customFields){
+        r['{{'+k+'}}']=esc(String(data.customFields[k]||''));
+      }
+    }
+    params.forEach(function(v,k){
+      if(!paramMap[k]&&k!=='contact_id'&&k!=='page_id'&&k.indexOf('utm_')!==0){
+        r['{{'+k+'}}']=esc(v);
+      }
+    });
+    var hasValues=false;
+    for(var key in r){if(r[key]){hasValues=true;break;}}
+    if(!hasValues)return;
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+      acceptNode:function(n){
+        var p=n.parentNode;
+        if(p&&skipTags[p.nodeName])return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while(node=walker.nextNode()){
+      var txt=node.nodeValue;
+      if(txt&&txt.indexOf('{{')>-1){
+        var changed=txt;
+        for(var ph in r){
+          if(r[ph]&&changed.indexOf(ph)>-1){
+            changed=changed.split(ph).join(r[ph]);
+          }
+        }
+        if(changed!==txt)node.nodeValue=changed;
+      }
+    }
+    var attrs=['value','placeholder','content','alt','title'];
+    attrs.forEach(function(attr){
+      var els=document.querySelectorAll('['+attr+'*="{{"]');
+      for(var i=0;i<els.length;i++){
+        var tag=els[i].tagName;
+        if(skipTags[tag])continue;
+        var val=els[i].getAttribute(attr);
+        if(val){
+          var nv=val;
+          for(var ph in r){
+            if(r[ph]&&nv.indexOf(ph)>-1){
+              nv=nv.split(ph).join(r[ph]);
+            }
+          }
+          if(nv!==val)els[i].setAttribute(attr,nv);
+        }
+      }
+    });
+  }
+  function run(){
+    if(contactId){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','https://paymegpt.com/api/landing/context/'+encodeURIComponent(contactId)+'?page_id=3238');
+      xhr.onload=function(){
+        if(xhr.status===200){
+          try{
+            var resp=JSON.parse(xhr.responseText);
+            if(resp.success&&resp.contact){
+              var merged=resp.contact;
+              for(var k in fields){merged[k]=fields[k];}
+              doReplace(merged);
+              return;
+            }
+          }catch(e){}
+        }
+        if(hasUrlFields)doReplace(fields);
+      };
+      xhr.onerror=function(){if(hasUrlFields)doReplace(fields);};
+      xhr.send();
+    }else if(hasUrlFields){
+      doReplace(fields);
+    }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}
+  else{run();}
+})();
+</script>
+<script data-payment>
+(function(){
+  var slug='xdXzTJ';
+  var apiBase='https://paymegpt.com';
+  function findEmail(){
+    var ids=['email','emailAddress','buyer-email','buyerEmail','user-email','userEmail','checkout-email','customer-email','contact-email'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value&&el.value.includes('@'))return el.value.trim();}
+    var inputs=document.querySelectorAll('input[type="email"],input[name*="email"],input[placeholder*="email"],input[placeholder*="Email"]');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value&&inputs[j].value.includes('@'))return inputs[j].value.trim();}
+    return '';
+  }
+  function findName(){
+    var ids=['name','fullName','full-name','buyer-name','buyerName','customer-name','userName','user-name'];
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.value)return el.value.trim();}
+    var inputs=document.querySelectorAll('input[name*="name"]:not([name*="email"]):not([type="email"]),input[placeholder*="name"]:not([placeholder*="email"]):not([type="email"]),input[placeholder*="Name"]:not([type="email"])');
+    for(var j=0;j<inputs.length;j++){if(inputs[j].value)return inputs[j].value.trim();}
+    return '';
+  }
+  var __realProcessPayment=function(a,b,c,d,e){
+    var amountCents,email,productName,productDescription,customerName,quantity;
+    if(a&&typeof a==='object'){
+      amountCents=a.amountCents;email=a.email;productName=a.productName;
+      productDescription=a.productDescription||'';customerName=a.name||'';quantity=a.quantity||1;
+    }else{
+      amountCents=typeof a==='number'?a:0;productName=typeof b==='string'?b:'';
+      productDescription=typeof c==='string'?c:'';email='';customerName='';quantity=1;
+    }
+    if(!email)email=findEmail();
+    if(!customerName)customerName=findName();
+    if(!productName){alert('Product name is required.');return Promise.reject('no_product_name');}
+    if(!amountCents||amountCents<100){alert('Amount must be at least $1.00');return Promise.reject('invalid_amount');}
+    if(!email){alert('Please enter your email address.');return Promise.reject('no_email');}
+    var successBase=window.location.href.split('?')[0];
+    return fetch(apiBase+'/api/landing-pages/public/'+slug+'/payment/checkout',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,name:customerName,amountCents:amountCents,productName:productName,productDescription:productDescription,quantity:quantity,successUrl:successBase+'?payment=success&product='+encodeURIComponent(productName)+'&session_id={CHECKOUT_SESSION_ID}',cancelUrl:successBase+'?payment=cancelled'})
+    }).then(function(r){return r.json();}).then(function(d){
+      if(d.checkoutUrl){window.location.href=d.checkoutUrl;}
+      else{alert(d.error||'Failed to process payment');throw new Error(d.error);}
+    });
+  };
+  Object.defineProperty(window,'__processPayment',{value:__realProcessPayment,writable:false,configurable:false});
+  document.addEventListener('DOMContentLoaded',function(){
+    var urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('payment')==='success'){
+      var pName=urlParams.get('product')||'your item';
+      var overlay=document.createElement('div');overlay.id='payment-success-overlay';
+      overlay.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:999999;font-family:system-ui,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="background:white;border-radius:16px;padding:40px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.15);"><div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><h2 style="margin:0 0 12px;font-size:24px;font-weight:700;color:#111827;">Payment Successful!</h2><p style="margin:0 0 24px;color:#6b7280;font-size:16px;">Thank you for purchasing '+pName.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'.</p><button onclick="document.getElementById(\'payment-success-overlay\').remove();window.history.replaceState({},\'\',window.location.pathname);" style="padding:12px 32px;font-size:16px;font-weight:600;background:#16a34a;color:white;border:none;border-radius:8px;cursor:pointer;">Continue</button></div>';
+      document.body.appendChild(overlay);
+    }
+  });
+})();
+</script>  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span><i class="fas fa-map-marker-alt" style="color:#a8c8ff;margin-right:5px;"></i>Palmdale, CA 93550</span>
+    <span><i class="fas fa-certificate" style="color:#a8c8ff;margin-right:5px;"></i>CSLB Lic. #1089234</span>
+    <span>Mon–Sun: 7AM–10PM | 24/7 Emergencies</span>
+  </div>
+  <div class="topbar-right">
+    <span class="badge">⚡ SAME-DAY SERVICE</span>
+    <a href="tel:6612458800"><i class="fas fa-phone"></i> (661) 245-8800</a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fas fa-fire-flame-curved"></i></div>
+    <div class="nav-logo-text">Valley Pro<span>Plumbing & HVAC</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why-us">About Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#callback">Contact</a>
+  </div>
+  <div class="nav-cta">
+    <a href="#callback" class="btn-outline">Free Quote</a>
+    <a href="tel:6612458800" class="btn-call"><i class="fas fa-phone"></i>(661) 245-8800</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="dot"></span>Antelope Valley's #1 Rated Plumbing & HVAC</div>
+      <h1 class="hero-title">
+        When Your Pipes Fail,<br>
+        <span class="highlight">We Don't.</span><br>
+        <span class="orange">Fixed Fast.</span>
+      </h1>
+      <p class="hero-sub">
+        A burst pipe at midnight. An AC that quits in a California heatwave. A drain that refuses to cooperate. We've seen it all — and we fix it all. <strong>Same-day service, upfront pricing, zero surprises.</strong>
+      </p>
+      <div class="hero-ctas">
+        <a href="tel:6612458800" class="btn-primary"><i class="fas fa-phone"></i>Call Now — We Answer 24/7</a>
+        <a href="#callback" class="btn-secondary"><i class="fas fa-calendar-check"></i>Get Free Estimate</a>
+      </div>
+      <div class="hero-trust">
+        <span class="trust-item"><i class="fas fa-shield-halved"></i>Licensed & Insured</span>
+        <span class="trust-item"><i class="fas fa-star"></i>4.9 / 5 (680+ Reviews)</span>
+        <span class="trust-item"><i class="fas fa-clock"></i>60-Min Response</span>
+        <span class="trust-item"><i class="fas fa-tag"></i>Upfront Pricing</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-float-badge">
+        <strong>24/7</strong>
+        <span>Emergency<br>Service</span>
+      </div>
+      <div class="hero-img-wrap">
+        <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=800&q=80" alt="Valley Pro Plumber at work" loading="eager">
+        <div class="hero-img-badge">
+          <div class="hib-icon"><i class="fas fa-award"></i></div>
+          <div class="hib-text">
+            <strong>Palmdale's Most Trusted</strong>
+            <span>Serving Antelope Valley since 2008</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="ts-item"><div class="ts-icon"><i class="fas fa-bolt"></i></div><div class="ts-text"><strong>Same-Day Service</strong><span>Most calls fixed today</span></div></div>
+    <div class="ts-item"><div class="ts-icon"><i class="fas fa-dollar-sign"></i></div><div class="ts-text"><strong>Upfront Pricing</strong><span>No hidden fees. Ever.</span></div></div>
+    <div class="ts-item"><div class="ts-icon"><i class="fas fa-thumbs-up"></i></div><div class="ts-text"><strong>100% Satisfaction</strong><span>We make it right or it's free</span></div></div>
+    <div class="ts-item"><div class="ts-icon"><i class="fas fa-hard-hat"></i></div><div class="ts-text"><strong>Licensed & Insured</strong><span>CSLB #1089234</span></div></div>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<section class="pain" id="about">
+  <div class="pain-inner">
+    <div class="pain-grid">
+      <div class="pain-left reveal-left">
+        <div class="section-label">Does This Sound Familiar?</div>
+        <h2 class="section-title">Every Hour You Wait Costs You More</h2>
+        <p class="section-sub">That drip you've been ignoring? It's already cost you $300 in water bills. The AC blowing warm air? Your family's suffering through another brutal Palmdale summer. We see the same story every day. Here's the good news: it ends today.</p>
+        <div class="pain-list">
+          <div class="pain-item">
+            <div class="pain-icon pi-red"><i class="fas fa-faucet-drip"></i></div>
+            <div>
+              <h4>"That drip isn't that bad..." (It is.)</h4>
+              <p>A single leaking faucet wastes up to 3,000 gallons per year. At California water rates, you're flushing $400+ annually. We fix it today — usually under $200.</p>
+            </div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-icon pi-yellow"><i class="fas fa-temperature-high"></i></div>
+            <div>
+              <h4>AC out in 105°F heat? That's dangerous.</h4>
+              <p>The Antelope Valley hits triple digits. When your HVAC fails, it's not just uncomfortable — it's a health emergency. We have emergency dispatchers ready right now.</p>
+            </div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-icon pi-yellow"><i class="fas fa-toilet"></i></div>
+            <div>
+              <h4>Slow drain "we'll deal with later"</h4>
+              <p>That slow drain is a sewage backup waiting to happen. One bad clog can cost $3,000–$8,000 in remediation. A $150 drain cleaning today saves you thousands.</p>
+            </div>
+          </div>
+          <div class="pain-item">
+            <div class="pain-icon pi-blue"><i class="fas fa-fire-flame-curved"></i></div>
+            <div>
+              <h4>Water heater making that popping sound</h4>
+              <p>Sediment buildup. Failing anode rod. Pressure valve issues. That sound means you have 2–6 months before it fails catastrophically — usually at the worst time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pain-right reveal-right">
+        <div class="pain-image">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="HVAC technician servicing unit">
+          <div class="pain-image-overlay"></div>
+          <div class="pain-cta-box">
+            <h3>Don't wait for it to get worse.</h3>
+            <a href="tel:6612458800" class="pain-cta-btn"><i class="fas fa-phone"></i>Call (661) 245-8800</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="section-label">By The Numbers</div>
+    <h2 class="section-title">Valley Pro By The Numbers</h2>
+    <div class="stats-grid">
+      <div class="stat-card reveal"><div class="stat-number" data-target="15000">0</div><div class="stat-label">Homes Served</div></div>
+      <div class="stat-card reveal"><div class="stat-number" data-target="17">0</div><div class="stat-label">Years in Business</div></div>
+      <div class="stat-card reveal"><div class="stat-number" data-target="4">0</div><div class="stat-label">Stars Average Rating</div></div>
+      <div class="stat-card reveal"><div class="stat-number" data-target="60">0</div><div class="stat-label">Minute Response Time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label">What We Fix</div>
+      <h2 class="section-title">Complete Plumbing & HVAC Services</h2>
+      <p class="section-sub" style="margin:0 auto 0;">From emergency burst pipes to full HVAC system replacements — one call covers it all. No subcontractors. Our team, our guarantee.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80" alt="Emergency Plumbing">
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">24/7 EMERGENCY</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <h3>Emergency Plumbing</h3>
+          <p>Burst pipes, sewage backups, flooding — we're there in 60 minutes or less. Because some things can't wait until Monday.</p>
+          <a href="#callback" class="service-link">Book Emergency Call <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=80" alt="AC & Heating">
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">MOST POPULAR</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+          <h3>AC & Heating (HVAC)</h3>
+          <p>Installation, repair, and maintenance of all HVAC systems. Keep cool in Palmdale's brutal summers and warm through desert winters.</p>
+          <a href="#callback" class="service-link">Get Free AC Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80" alt="Water Heater">
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><i class="fas fa-fire-flame-curved"></i></div>
+          <h3>Water Heater Services</h3>
+          <p>Traditional & tankless water heater repair, replacement, and same-day installation. Hot water back in hours, not days.</p>
+          <a href="#callback" class="service-link">Schedule Today <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80" alt="Drain Cleaning">
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><i class="fas fa-water"></i></div>
+          <h3>Drain Cleaning & Hydro-Jet</h3>
+          <p>Slow drains, recurring clogs, and full backups cleared using hydro-jetting technology. No more pouring chemicals down the drain.</p>
+          <a href="#callback" class="service-link">Clear My Drains <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1572097662391-51b9bbcdef81?w=600&q=80" alt="Sewer Line">
+          <div class="service-img-overlay"></div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><i class="fas fa-magnifying-glass"></i></div>
+          <h3>Sewer Line & Camera Inspection</h3>
+          <p>We send a camera down your sewer line to find exactly what's wrong before we dig. Save thousands with a precise diagnosis.</p>
+          <a href="#callback" class="service-link">Book Inspection <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1628413993025-d1eff0b99a71?w=600&q=80" alt="Repiping">
+          <div class="service-img-overlay"></div>
+          <div class="service-badge">FREE ESTIMATE</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><i class="fas fa-wrench"></i></div>
+          <h3>Repiping & Leak Detection</h3>
+          <p>Old galvanized pipes. Hidden slab leaks. We use electronic leak detection to find problems without destroying your home first.</p>
+          <a href="#callback" class="service-link">Get Free Estimate <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why-us">
+  <div class="why-glow"></div>
+  <div class="why-inner">
+    <div class="why-left reveal-left">
+      <div class="section-label">Why Choose Valley Pro</div>
+      <h2 class="section-title" style="color:#fff;">We're Not Just Plumbers.<br>We're <span style="color:var(--orange)">Problem Solvers.</span></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.65);margin-bottom:36px;">Every company says they're the best. Here's what actually makes the difference when it's your home on the line.</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-check"><i class="fas fa-check"></i></div>
+          <div class="why-item-text"><strong>We Show Up When We Say We Will</strong><span>60-minute response window on emergency calls. If we're late, we discount your invoice. That's a promise.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check"><i class="fas fa-check"></i></div>
+          <div class="why-item-text"><strong>Price Locked Before Work Begins</strong><span>You approve the quote before we touch anything. The price you see is the price you pay — zero surprises on your invoice.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check"><i class="fas fa-check"></i></div>
+          <div class="why-item-text"><strong>Only Our Own Trained Technicians</strong><span>We never subcontract. Every tech is Valley Pro certified, background-checked, and personally trained by our master plumbers.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check"><i class="fas fa-check"></i></div>
+          <div class="why-item-text"><strong>1-Year Labor Warranty on All Work</strong><span>If anything we fix fails within 12 months, we come back and fix it at zero charge. No questions asked.</span></div>
+        </div>
+        <div class="why-item">
+          <div class="why-check"><i class="fas fa-check"></i></div>
+          <div class="why-item-text"><strong>Clean, Respectful, Professional</strong><span>Shoe covers on. Drop cloths down. Work area left cleaner than we found it. Your home is treated like our own.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-image reveal-right">
+      <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=700&q=80" alt="Valley Pro Plumbing team">
+      <div class="why-float">
+        <strong>17</strong>
+        <span>Years Serving<br>Antelope Valley</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label">Real Customer Reviews</div>
+      <h2 class="section-title">Why Palmdale Trusts Valley Pro</h2>
+      <p class="section-sub" style="margin:0 auto;">680+ five-star reviews on Google, Yelp, and HomeAdvisor. See what your neighbors are saying.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Pipe burst under my kitchen at 11pm. Valley Pro had a tech at my door in 47 minutes. Fixed by 1am. These guys are the real deal — and the price was completely fair."</p>
+        <div class="reviewer"><div class="reviewer-avatar">MR</div><div><div class="reviewer-name">Michael R.</div><div class="reviewer-loc">Palmdale, CA · Google Review</div></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"AC died during that horrible July heatwave. Called 4 companies — Valley Pro was the only one who could come same day. Had cold air running by 3pm. My family was so relieved."</p>
+        <div class="reviewer"><div class="reviewer-avatar">SL</div><div><div class="reviewer-name">Sandra L.</div><div class="reviewer-loc">Lancaster, CA · Yelp Review</div></div></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Got 3 quotes for my sewer line replacement. Valley Pro used a camera to show me exactly what was wrong, others were just guessing. Saved me $2,400 by knowing the real problem."</p>
+        <div class="reviewer"><div class="reviewer-avatar">TK</div><div><div class="reviewer-name">Tom K.</div><div class="reviewer-loc">Acton, CA · HomeAdvisor</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLBACK / AI VOICE SECTION -->
+<section class="callback" id="callback">
+  <div class="callback-inner">
+    <div class="callback-glow"></div>
+    <div class="callback-left">
+      <div class="callback-label">🤖 AI Dispatch + Human Follow-Up</div>
+      <h2 class="callback-title">We'll Call <span>You</span> Back in 60 Seconds</h2>
+      <p class="callback-sub">Enter your phone number below. Our AI dispatcher will call you immediately to confirm your service, get the details, and get a tech heading your way. <strong>Available 24/7.</strong></p>
+      <div class="callback-trust">
+        <span class="ct-item"><i class="fas fa-lock"></i>Your info is private</span>
+        <span class="ct-item"><i class="fas fa-clock"></i>60-second callback</span>
+        <span class="ct-item"><i class="fas fa-shield-halved"></i>No spam, ever</span>
+      </div>
+    </div>
+    <div class="callback-right">
+      <div class="callback-form" id="callbackForm">
+        <h3>🔧 Request Immediate Service</h3>
+        <p>Tell us what's going on — we'll call you right back.</p>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input class="form-input" type="text" id="cb-name" placeholder="First & Last Name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input class="form-input" type="tel" id="cb-phone" placeholder="(661) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>What Do You Need Help With?</label>
+          <select class="form-select" id="cb-service">
+            <option value="">— Select Service —</option>
+            <option>🚨 Emergency — Flooding / Burst Pipe</option>
+            <option>❄️ AC / Heating Issue</option>
+            <option>🔥 Water Heater Problem</option>
+            <option>🚿 Drain Clog / Slow Drain</option>
+            <option>🔍 Leak Detection</option>
+            <option>🔧 Sewer Line / Camera Inspection</option>
+            <option>💧 Repiping</option>
+            <option>📋 Free Estimate / Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Address / City</label>
+          <input class="form-input" type="text" id="cb-address" placeholder="Palmdale, Lancaster, Valencia...">
+        </div>
+        <button class="callback-btn" onclick="submitCallback()">
+          <i class="fas fa-phone-volume"></i>Call Me Back NOW
+        </button>
+        <div class="form-note">By clicking above, you agree to receive one callback from Valley Pro Plumbing. <a href="#" style="color:rgba(255,255,255,.5)">Privacy Policy</a></div>
+      </div>
+      <div class="form-success" id="callbackSuccess">
+        <div class="success-icon">✅</div>
+        <h4>We're Calling You Now!</h4>
+        <p>Our AI dispatcher is connecting to your number right now. Stay by your phone — this call will explain what happens next and confirm your appointment.</p>
+        <p style="margin-top:12px;font-size:13px;">Can't talk? Call us directly: <a href="tel:6612458800" style="color:var(--orange);font-weight:700;">(661) 245-8800</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI WIDGET STRIP -->
+<div class="ai-strip">
+  <div class="ai-strip-inner">
+    <div class="ai-badge">💬 AI DISPATCHER</div>
+    <p>Need answers right now? Chat with our AI dispatcher — booking, pricing, availability, anything.</p>
+    <a href="https://paymegpt.com/widget/80090987" target="_blank"><i class="fas fa-robot"></i>Chat With AI Dispatcher</a>
+  </div>
+</div>
+
+<!-- SERVICE AREAS -->
+<section class="areas" id="areas">
+  <div class="areas-inner">
+    <div class="reveal">
+      <div class="section-label">Where We Serve</div>
+      <h2 class="section-title">Serving All of Antelope Valley & Beyond</h2>
+      <p class="section-sub" style="margin:0 auto 0;">If you're in the greater Antelope Valley area, we're already close. Most emergency calls reach you in under 60 minutes.</p>
+    </div>
+    <div class="areas-grid">
+      <span class="area-chip">📍 Palmdale</span>
+      <span class="area-chip">📍 Lancaster</span>
+      <span class="area-chip">📍 Acton</span>
+      <span class="area-chip">📍 Santa Clarita</span>
+      <span class="area-chip">📍 Valencia</span>
+      <span class="area-chip">📍 Canyon Country</span>
+      <span class="area-chip">📍 Quartz Hill</span>
+      <span class="area-chip">📍 Littlerock</span>
+      <span class="area-chip">📍 Pearblossom</span>
+      <span class="area-chip">📍 Lake Los Angeles</span>
+      <span class="area-chip">📍 Agua Dulce</span>
+      <span class="area-chip">📍 Newhall</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Emergency? Don't Wait. Call Right Now.</h2>
+    <p>Every minute a pipe leaks, your ceiling gets weaker. Every hour the AC is out, your family suffers. We answer the phone 24/7 — real people, real help, real fast.</p>
+    <div class="cta-banner-btns">
+      <a href="tel:6612458800" class="btn-white"><i class="fas fa-phone"></i>Call (661) 245-8800</a>
+      <a href="#callback" class="btn-dark"><i class="fas fa-calendar-check"></i>Schedule a Call Back</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:14px;display:flex;">
+          <div class="nav-logo-icon"><i class="fas fa-fire-flame-curved"></i></div>
+          <div class="nav-logo-text" style="color:#fff;">Valley Pro<span>Plumbing & HVAC</span></div>
+        </a>
+        <p>Palmdale's most trusted plumbing and HVAC service since 2008. We're the company your neighbors call — and keep calling.</p>
+        <div class="footer-brand-badges">
+          <span class="fbadge">CSLB #1089234</span>
+          <span class="fbadge">BBB A+</span>
+          <span class="fbadge">Licensed</span>
+          <span class="fbadge">Insured</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i>Emergency Plumbing</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i>AC & HVAC</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i>Water Heater</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i>Drain Cleaning</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i>Sewer Line</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i>Leak Detection</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why-us"><i class="fas fa-chevron-right"></i>About Us</a></li>
+          <li><a href="#reviews"><i class="fas fa-chevron-right"></i>Customer Reviews</a></li>
+          <li><a href="#areas"><i class="fas fa-chevron-right"></i>Service Areas</a></li>
+          <li><a href="#callback"><i class="fas fa-chevron-right"></i>Free Estimate</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Financing Options</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i>Maintenance Plans</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="footer-contact">
+          <li><i class="fas fa-phone"></i><span><a href="tel:6612458800" style="color:var(--orange);font-weight:700;">(661) 245-8800</a><br><small>Available 24/7</small></span></li>
+          <li><i class="fas fa-map-marker-alt"></i><span>1425 E Palmdale Blvd<br>Palmdale, CA 93550</span></li>
+          <li><i class="fas fa-envelope"></i><span>service@valleypropumbing.com</span></li>
+          <li><i class="fas fa-clock"></i><span>Mon–Sun: 7AM–10PM<br>Emergency: 24/7</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Valley Pro Plumbing & HVAC. All rights reserved. CSLB License #1089234</span>
+      <div style="display:flex;gap:20px;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:6612458800" class="float-call"><i class="fas fa-phone"></i></a>
+
+<script>
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// STICKY NAV
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// COUNTER ANIMATION
+function animateCounter(el, target, suffix = '') {
+  let start = 0;
+  const duration = 2000;
+  const startTime = performance.now();
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(eased * target);
+    el.textContent = current.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.animated) {
+      entry.target.animated = true;
+      const target = parseInt(entry.target.dataset.target);
+      animateCounter(entry.target, target, entry.target.dataset.target === '4' ? '.9★' : '+');
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => statObserver.observe(el));
+
+// CALLBACK FORM
+function submitCallback() {
+  const name = document.getElementById('cb-name').value.trim();
+  const phone = document.getElementById('cb-phone').value.trim();
+  const service = document.getElementById('cb-service').value;
+  if (!name || !phone) {
+    alert('Please enter your name and phone number so we can call you back!');
+    return;
+  }
+  // Trigger the Starlight GM Voice Demo Outbound Call flow
+  fetch('https://paymegpt.com/api/flows/2260/trigger', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      phone_number: phone,
+      customer_name: name,
+      service_needed: service,
+      source: 'Valley Pro Landing Page'
+    })
+  }).catch(() => {});
+  // Show success regardless
+  document.getElementById('callbackForm').style.display = 'none';
+  document.getElementById('callbackSuccess').style.display = 'block';
+}
+</script>
+</body>
+</html>
